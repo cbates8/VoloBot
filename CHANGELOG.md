@@ -1,6 +1,24 @@
 # CHANGELOG
 
 
+## v1.0.0-rc.7+pr-6 (2026-12-29)
+
+### Other
+
+- 💚 ci: add skip ci again
+  ([`d560d30`](https://github.com/cbates8/VoloBot/commit/d560d3038c037c40e46ef2807bf5c152d70bcbed))
+
+### ✨
+
+- ✨ feat: overhaul combat formatting
+  ([`db1e30b`](https://github.com/cbates8/VoloBot/commit/db1e30b047f16245fce525b968af1dc452929f52))
+
+### 🐛
+
+- 🐛 fix: pydantic positional arg bug
+  ([`ca59253`](https://github.com/cbates8/VoloBot/commit/ca592530252bef58d67cbe4293f2cf508a1a61dd))
+
+
 ## v1.0.0-rc.6+pr-6 (2026-11-01)
 
 ### Other
@@ -10,6 +28,9 @@
 
 - 💚 ci: add workflow to clean up pre-releases
   ([`0e9d89f`](https://github.com/cbates8/VoloBot/commit/0e9d89f575c448aaa909d0a93c42cf5d610d773b))
+
+- 🔖 bump: 1.0.0-rc.6+pr-6
+  ([`f372b78`](https://github.com/cbates8/VoloBot/commit/f372b78adf83cc7d8f9f693d81651391f0606980))
 
 ### ⚰️
 
@@ -23,6 +44,9 @@
 
 - 💚 ci: add release workflow
   ([`1ce1707`](https://github.com/cbates8/VoloBot/commit/1ce1707fc7e0b4539ef039ce396f9bb78c220c6d))
+
+- 🔖 bump: 1.0.0-rc.5
+  ([`f05a4b4`](https://github.com/cbates8/VoloBot/commit/f05a4b477c94d5c8ba4673c2c531184eff1be15c))
 
 - 🔧 config(psr): update changelog config
   ([`86f0a80`](https://github.com/cbates8/VoloBot/commit/86f0a803a333b81b235f9911d8fc6abf93f9a0ac))
@@ -45,6 +69,11 @@
 
 
 ## v1.0.0-rc.4 (2026-10-26)
+
+### Other
+
+- 🔖 bump: 1.0.0-rc.4
+  ([`18fa344`](https://github.com/cbates8/VoloBot/commit/18fa344967880fb26508ec467d0e0a1550dc2d53))
 
 
 ## v1.0.0-rc.3 (2026-10-26)
@@ -75,6 +104,9 @@
 ## v1.0.0-rc.2 (2026-10-26)
 
 ### Other
+
+- 🔖 bump: 1.0.0-rc.2
+  ([`5b373a8`](https://github.com/cbates8/VoloBot/commit/5b373a8d9db5e5aef3defecc88733c06be600d56))
 
 - 🔧 config: tmp rm skip
   ([`c97c2c4`](https://github.com/cbates8/VoloBot/commit/c97c2c4e713e368f671b836236a8362e0e81c1f0))
