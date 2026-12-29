@@ -25,7 +25,7 @@ dev = [
 
 # Used for PSR GHA and Dependabot
 [project.optional-dependencies]
-build = ["uv ~= 0.9.26"]
+build = ["uv>=0.9.26,<0.15.0"]
 
 # [build-system]
 # requires = ["uv_build>=0.9.26,<0.10.0"]
