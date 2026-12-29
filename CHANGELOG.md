@@ -1,71 +1,48 @@
 # CHANGELOG
 
 
-## v1.0.0-rc.7+pr-6 (2026-12-29)
+## v1.0.0-rc.5+pr-4 (2026-12-29)
 
 ### Other
 
-- 💚 ci: add skip ci again
-  ([`d560d30`](https://github.com/cbates8/VoloBot/commit/d560d3038c037c40e46ef2807bf5c152d70bcbed))
-
-### ✨
-
-- ✨ feat: overhaul combat formatting
-  ([`db1e30b`](https://github.com/cbates8/VoloBot/commit/db1e30b047f16245fce525b968af1dc452929f52))
-
-### 🐛
-
-- 🐛 fix: pydantic positional arg bug
-  ([`ca59253`](https://github.com/cbates8/VoloBot/commit/ca592530252bef58d67cbe4293f2cf508a1a61dd))
-
-
-## v1.0.0-rc.6+pr-6 (2026-11-01)
-
-### Other
-
-- 💚 ci: add pr number to prerelease tag
-  ([`fb9f29a`](https://github.com/cbates8/VoloBot/commit/fb9f29a63fe9cf2d0778e11fe47401285133e512))
-
-- 💚 ci: add workflow to clean up pre-releases
-  ([`0e9d89f`](https://github.com/cbates8/VoloBot/commit/0e9d89f575c448aaa909d0a93c42cf5d610d773b))
-
-- 🔖 bump: 1.0.0-rc.6+pr-6
-  ([`f372b78`](https://github.com/cbates8/VoloBot/commit/f372b78adf83cc7d8f9f693d81651391f0606980))
-
-### ⚰️
-
-- ⚰️ dead: remove unused argparse utils
-  ([`e702968`](https://github.com/cbates8/VoloBot/commit/e702968a06627f414b64176885a9f4666c351037))
-
-
-## v1.0.0-rc.5 (2026-10-30)
-
-### Other
+- Combat Rewrite ([#6](https://github.com/cbates8/VoloBot/pull/6),
+  [`496e8b1`](https://github.com/cbates8/VoloBot/commit/496e8b12023eb79c728772e940f60aabc6e50a79))
 
 - 💚 ci: add release workflow
   ([`1ce1707`](https://github.com/cbates8/VoloBot/commit/1ce1707fc7e0b4539ef039ce396f9bb78c220c6d))
 
-- 🔖 bump: 1.0.0-rc.5
-  ([`f05a4b4`](https://github.com/cbates8/VoloBot/commit/f05a4b477c94d5c8ba4673c2c531184eff1be15c))
+- 📝 docs: fix readme links
+  ([`6506fdc`](https://github.com/cbates8/VoloBot/commit/6506fdcfe98914fe54d24cd2b4ac29fcec1cff0f))
 
 - 🔧 config(psr): update changelog config
   ([`86f0a80`](https://github.com/cbates8/VoloBot/commit/86f0a803a333b81b235f9911d8fc6abf93f9a0ac))
 
-- 🚧 wip: add cog for combat slash commands
-  ([`93522c6`](https://github.com/cbates8/VoloBot/commit/93522c6108f6d0a3e00c06c241abfd227960c3cc))
+### ⚰️
+
+- ⚰️ dead: remove unused argparse utils ([#6](https://github.com/cbates8/VoloBot/pull/6),
+  [`496e8b1`](https://github.com/cbates8/VoloBot/commit/496e8b12023eb79c728772e940f60aabc6e50a79))
 
 ### ✨
 
-- ✨ feat: combat slash commands
-  ([`82916ac`](https://github.com/cbates8/VoloBot/commit/82916acf524b167e0386eb7a88883eb719b8dd75))
+- ✨ feat: combat slash commands ([#6](https://github.com/cbates8/VoloBot/pull/6),
+  [`496e8b1`](https://github.com/cbates8/VoloBot/commit/496e8b12023eb79c728772e940f60aabc6e50a79))
+
+- ✨ feat: overhaul combat formatting ([#6](https://github.com/cbates8/VoloBot/pull/6),
+  [`496e8b1`](https://github.com/cbates8/VoloBot/commit/496e8b12023eb79c728772e940f60aabc6e50a79))
 
 - ✨ feat: use pydantic for combat schema validation
-  ([`8147f8b`](https://github.com/cbates8/VoloBot/commit/8147f8b930b44412eb5666aa10893f0041884319))
+  ([#6](https://github.com/cbates8/VoloBot/pull/6),
+  [`496e8b1`](https://github.com/cbates8/VoloBot/commit/496e8b12023eb79c728772e940f60aabc6e50a79))
 
 ### ➕
 
-- ➕ dep-add: pydantic
-  ([`ebc73db`](https://github.com/cbates8/VoloBot/commit/ebc73db540e7f5047f6025ef20b60efc0518ced1))
+- ➕ dep-add: pydantic ([#6](https://github.com/cbates8/VoloBot/pull/6),
+  [`496e8b1`](https://github.com/cbates8/VoloBot/commit/496e8b12023eb79c728772e940f60aabc6e50a79))
+
+### 🐛
+
+- 🐛 fix: pydantic positional arg bug ([#6](https://github.com/cbates8/VoloBot/pull/6),
+  [`496e8b1`](https://github.com/cbates8/VoloBot/commit/496e8b12023eb79c728772e940f60aabc6e50a79))
 
 
 ## v1.0.0-rc.4 (2026-10-26)
