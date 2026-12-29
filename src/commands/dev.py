@@ -23,11 +23,11 @@ class Dev(Cog):
         Args:
             bot (`Bot`): Discord Bot object
         """
-        self.bot = bot
+        self.bot: Bot = bot
 
     @command(name="load", hidden=True)
     @is_owner()
-    async def load_cog(self: "Dev", ctx: Context, cog: str = parameter(description="Name of the cog to load (e.g. 'crit')")) -> None:
+    async def load_cog(self: "Dev", ctx: Context[Bot], cog: str = parameter(description="Name of the cog to load (e.g. 'crit')")) -> None:
         """Loads a cog
 
         Args:
@@ -47,7 +47,7 @@ class Dev(Cog):
 
     @command(name="unload", hidden=True)
     @is_owner()
-    async def unload_cog(self: "Dev", ctx: Context, cog: str = parameter(description="Name of the cog to unload (e.g. 'crit')")) -> None:
+    async def unload_cog(self: "Dev", ctx: Context[Bot], cog: str = parameter(description="Name of the cog to unload (e.g. 'crit')")) -> None:
         """Unloads a cog
 
         Args:
@@ -67,7 +67,7 @@ class Dev(Cog):
 
     @command(name="reload", hidden=True)
     @is_owner()
-    async def reload_cog(self: "Dev", ctx: Context, cog: str = parameter(description="Name of the cog to reload (e.g. 'crit')")) -> None:
+    async def reload_cog(self: "Dev", ctx: Context[Bot], cog: str = parameter(description="Name of the cog to reload (e.g. 'crit')")) -> None:
         """Reloads a cog, and any imported Python modules
 
         Args:
@@ -80,6 +80,7 @@ class Dev(Cog):
             await self.bot.unload_extension(path)
             reload_modules()
             await self.bot.load_extension(path)
+            await self.bot.tree.sync()
         except Exception as error:
             LOGGER.exception(error, exc_info=error)
             embed = create_error_embed(error)
@@ -87,11 +88,30 @@ class Dev(Cog):
         else:
             await ctx.send("**`SUCCESS`**")
 
+    @command(name="clear", hidden=True)
+    @is_owner()
+    async def clear_slash_commands(
+        self: "Dev", ctx: Context[Bot], clear_global: bool = parameter(description="If global commands should be cleared", default=False)
+    ) -> None:
+        """Clear slash commands from the current guild
+
+        Args:
+            ctx (`Context`): Message context object from Discord
+            clear_global (`bool`): If global commands should be cleared. Defaults to `False`
+        """
+        if clear_global:
+            self.bot.tree.clear_commands(guild=None)
+            await self.bot.tree.sync()
+        else:
+            self.bot.tree.clear_commands(guild=ctx.guild)
+            await self.bot.tree.sync(guild=ctx.guild)
+        await ctx.send("**`SUCCESS`**")
+
     @command(name="set_activity", help="Set the bot's activity", hidden=True)
     @is_owner()
     async def set_activity(
         self: "Dev",
-        ctx: Context,
+        ctx: Context[Bot],
         activity_type: str = parameter(description="Type of activity to be displayed (e.g. 'Playing')"),
         activity_name: str = parameter(description="Description of activity to be displayed"),
     ) -> None:
