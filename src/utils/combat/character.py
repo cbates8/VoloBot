@@ -58,7 +58,7 @@ def construct_pc(  # noqa: PLR0913, PLR0917
     conditions = [Condition(name=condition_name, duration=condition_duration)] if condition_name else None
 
     # Construct the final Character object
-    return Character(name, type="pc", initiative=initiative, hp=hp, ac=armor_class, conditions=conditions)
+    return Character(name=name, type="pc", initiative=initiative, hp=hp, ac=armor_class, conditions=conditions)
 
 
 def construct_npc(
@@ -87,7 +87,7 @@ def construct_npc(
     conditions = [Condition(name=condition_name, duration=condition_duration)] if condition_name else None
 
     # Construct the final Character object
-    return Character(name, type="npc", initiative=initiative, hp=hp, conditions=conditions)
+    return Character(name=name, type="npc", initiative=initiative, hp=hp, conditions=conditions)
 
 
 def update_condition(character: Character, condition_name: str, condition_duration: str = None) -> None:
