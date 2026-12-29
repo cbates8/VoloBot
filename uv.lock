@@ -1049,7 +1049,7 @@ wheels = [
 
 [[package]]
 name = "volobot"
-version = "1.0.0rc5+pr.4"
+version = "1.0.0rc1+pr.8"
 source = { virtual = "." }
 dependencies = [
     { name = "aiocsv" },
