@@ -5,6 +5,8 @@ Use `\u001b[0m` as as suffix to revert formatting (i.e. you only want to modify 
 https://gist.github.com/kkrypt0nn/a02506f3712ff2d1c8ca7c9e0aed7c06
 """
 
+from string import Template
+
 # Text Formatting
 NORMAL = "0"
 BOLD = "1"
@@ -34,17 +36,17 @@ B_WHITE = "47"
 
 # Multiple prefixes can be used to stack modifiers OR you can use a single prefix with multiple codes
 # "\u001b[44m\u001b[30m" = "\u001b[44;30m" = grey background, green text
-FORMAT_PREFIX = "\u001b[{f_type}m"
-FORMAT_SUFFIX = FORMAT_PREFIX.format(f_type=NORMAL)
+FORMAT_PREFIX = Template("\u001b[${f_type}m")
+FORMAT_SUFFIX = FORMAT_PREFIX.substitute(f_type=NORMAL)
 
-ANSI_WRAPPER = """```ansi
-{body}
+ANSI_WRAPPER = Template("""```ansi
+${body}
 ```
-"""
+""")
 
-FORMAT_WRAPPER = "\u001b[{f_type}m{body}\u001b[0m"
+FORMAT_WRAPPER = Template("\u001b[${f_type}m${body}\u001b[0m")
 
-NORMAL_WRAPPER = "\u001b[0m{body}\u001b[0m"
-GREY_WRAPPER = "\u001b[30m{body}\u001b[0m"
-RED_WRAPPER = "\u001b[31m{body}\u001b[0m"
-BLUE_WRAPPER = "\u001b[34m{body}\u001b[0m"
+NORMAL_WRAPPER = Template("\u001b[0m${body}\u001b[0m")
+GREY_WRAPPER = Template("\u001b[30m${body}\u001b[0m")
+RED_WRAPPER = Template("\u001b[31m${body}\u001b[0m")
+BLUE_WRAPPER = Template("\u001b[34m${body}\u001b[0m")

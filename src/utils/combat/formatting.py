@@ -4,147 +4,11 @@ import os
 
 from discord import Embed
 
-from constants.colors import ANSI_WRAPPER, GREY_WRAPPER, NORMAL_WRAPPER, RED_WRAPPER
+from constants.colors import ANSI_WRAPPER
 from utils.combat.types import ENCOUNTER_TYPE, BINNED_ENCOUNTER_TYPE
-from utils.combat.models import Character, Condition, HitPoints
 from utils.logging import get_logger
 
 LOGGER = get_logger(os.path.basename(__file__))
-
-
-###########################
-### Indicator Constants ###
-###########################
-
-INDICATOR_WRAPPER = "- {body}\n"
-## PC Indicator ##
-# - Nibis Wickelhackle <8/12 HP> [AC 18] (Guidance - 5 turns)
-HP_STRING = "<{current}/{max} HP>"  # TODO: Support for temp HP
-AC_STRING = "[{ac} AC]"
-CONDITION_DURATION = "- {duration}"
-CONDITION_STRING = "{condition} {duration}"
-CONDITION_WRAPPER = "({conditions})"
-PC_STRING = "{name} {hp} {ac} {conditions}"
-
-## Monster/NPC Indicator ##
-# - Bugbear <Bloodied> (Frightened - 1 turn)
-HEALTHY = "<😁>"
-BLOODIED = "<🥵>"
-DEAD = "<💀>"
-NPC_HP_CONFIG = {
-    "Healthy": {"display": HEALTHY, "format_wrapper": NORMAL_WRAPPER},
-    "Bloodied": {"display": BLOODIED, "format_wrapper": RED_WRAPPER},
-    "Dead": {"display": DEAD, "format_wrapper": GREY_WRAPPER},
-    None: {"display": "", "format_wrapper": NORMAL_WRAPPER},
-}
-NPC_STRING = "{name} {hp} {conditions}"
-
-
-####################
-# Formatting Utils #
-####################
-
-
-def format_conditions(conditions: list[Condition]) -> str:
-    """Format Character conditions
-
-    Args:
-        conditions (`list[Condition]`): List of conditions
-
-    Returns:
-        `str`: Formatted conditions string
-    """
-    parsed_conditions = [
-        CONDITION_STRING.format(condition=cond.name, duration=CONDITION_DURATION.format(duration=cond.duration) if cond.duration else None)
-        for cond in conditions
-    ]
-    return CONDITION_WRAPPER.format(conditions=", ".join(parsed_conditions)) if parsed_conditions else ""
-
-
-def format_ac(ac: int | None) -> str:
-    """Format Character armor class
-
-    Args:
-        ac (`int`): Armor class
-
-    Returns:
-        `str`: Formatted AC string
-    """
-    char_ac = ac if ac is not None else "??"
-    return AC_STRING.format(ac=char_ac)
-
-
-def format_pc_hp(hp: HitPoints) -> str:
-    """Format Character hit points
-
-    Args:
-        hp (`HitPoints`): Hit points
-
-    Returns:
-        `str`: Formatted HP string
-    """
-    current_hp = hp.current if hp.current is not None else "??"  # pyright: ignore[reportUnnecessaryComparison]
-    max_hp = hp.max if hp.max is not None else "??"
-    return HP_STRING.format(current=current_hp, max=max_hp)
-
-
-def format_pc(character: Character) -> str:
-    """Format player character
-
-    Args:
-        character (`Character`): PC object
-
-    Returns:
-        `str`: Formatted PC string
-    """
-    # Format HP
-    hp_string = format_pc_hp(character.hp) if character.hp else ""
-
-    # Format AC
-    ac_string = format_ac(character.ac)
-
-    # Format Conditions
-    conditions_string = format_conditions(character.conditions) if character.conditions else ""
-
-    # Format final character string
-    pc_str = PC_STRING.format(name=character.name, hp=hp_string, ac=ac_string, conditions=conditions_string)
-    return INDICATOR_WRAPPER.format(body=pc_str)
-
-
-def format_npc(character: Character) -> str:
-    """Format non-player character
-
-    Args:
-        character (`Character`): NPC object
-
-    Returns:
-        `str`: Formatted NPC string
-    """
-    hp_config = NPC_HP_CONFIG[character.hp.hint if character.hp else None]
-
-    # Format Conditions
-    conditions_string = format_conditions(character.conditions) if character.conditions else ""
-
-    npc_str = NPC_STRING.format(name=character.name, hp=hp_config["display"], conditions=conditions_string)
-    formatted_str = hp_config["format_wrapper"].format(body=npc_str)
-
-    return INDICATOR_WRAPPER.format(body=formatted_str)
-
-
-def format_character(character: Character) -> str:
-    """Format Character
-
-    Args:
-        character (`Character`): Character object
-
-    Returns:
-        `str`: Formatted Character string
-    """
-    if character.type == "pc":
-        return format_pc(character)
-    else:
-        return format_npc(character)
-
 
 ###############
 # Embed Utils #
@@ -198,9 +62,9 @@ def get_structured_encounter(binned_encounter: BINNED_ENCOUNTER_TYPE) -> Embed:
     for initiative, characters in binned_encounter.items():
         body = ""
         for c in characters:
-            body += format_character(c)
+            body += c.to_string()
 
-        value = ANSI_WRAPPER.format(body=body)
+        value = ANSI_WRAPPER.substitute(body=body)
 
         embed.add_field(name=initiative, value=value, inline=False)
     return embed
@@ -223,14 +87,14 @@ def get_text_encounter(binned_encounter: BINNED_ENCOUNTER_TYPE) -> Embed:
         if initiative:
             body = f"{initiative} "
             for i, c in enumerate(characters):
-                body += f"{(' ' * (2 - len(str(initiative)))) if i == 0 else (' ' * 3)}{format_character(c)}\n"
+                body += f"{(' ' * (2 - len(str(initiative)))) if i == 0 else (' ' * 3)}{c.to_string()}\n"
         # Otherwise, list characters without initiative at the end
         else:
             body = f"{initiative}\n"
             for c in characters:
-                body += f"{format_character(c)}\n"
+                body += f"{c.to_string()}\n"
         description += body
-    description = ANSI_WRAPPER.format(body=description)
+    description = ANSI_WRAPPER.substitute(body=description)
     return Embed(title="Combat", description=description)
 
 
